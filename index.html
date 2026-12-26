@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Splitty — Shared expenses, worked out for you</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preload" as="image" href="poster.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="nav" role="banner">
+    <a class="brand" href="#top" data-at="0"><img src="logo.png" alt="Splitty logo"><span>Splitty</span></a>
+    <nav aria-label="Story navigation">
+      <a href="#add" data-at="0.27">Add</a>
+      <a href="#split" data-at="0.50">Split</a>
+      <a href="#settle" data-at="0.73">Settle</a>
+      <a class="btn btn-primary" href="app.html">Open app</a>
+    </nav>
+    <i class="bar" id="bar" aria-hidden="true"></i>
+  </header>
+
+  <main id="story">
+    <div class="stage" id="top">
+      <video id="video" muted playsinline preload="metadata" poster="poster.jpg" aria-hidden="true"></video>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="glow-overlay" aria-hidden="true"></div>
+
+      <section class="scene center" data-in="0" data-out="0.16">
+        <img src="logo.png" alt="" class="hero-mark">
+        <h1>Splitty</h1>
+        <p>Shared expenses, worked out for you. Dark liquid glass, local-first, zero sign-up required.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="app.html">Open app</a>
+          <a class="btn btn-ghost" href="#add" data-at="0.27">Explore features</a>
+        </div>
+      </section>
+
+      <section class="scene left" id="add" data-in="0.19" data-out="0.38">
+        <span class="eyebrow">01 · Expense entry</span>
+        <h2>Add what you spent</h2>
+        <p>Trips, flat bills, dinners. Every group lives in its own clean workspace.</p>
+        <ul class="showcase-list">
+          <li><span>Villa booking</span><b>₹18,400</b></li>
+          <li><span>Airport taxi &amp; scooters</span><b>₹3,600</b></li>
+          <li><span>Sunset shack dinner</span><b>₹4,250</b></li>
+        </ul>
+      </section>
+
+      <section class="scene right" id="split" data-in="0.41" data-out="0.61">
+        <span class="eyebrow">02 · Exact math</span>
+        <h2>Split it your way</h2>
+        <p>Equal, custom amounts, or percentages — calculated in integer cents so totals never drift.</p>
+        <ul class="showcase-list">
+          <li><span>Maya</span><b class="accent-purple">40%</b></li>
+          <li><span>Rohan</span><b class="accent-purple">35%</b></li>
+          <li><span>Priya</span><b class="accent-purple">25%</b></li>
+        </ul>
+      </section>
+
+      <section class="scene left" id="settle" data-in="0.64" data-out="0.82">
+        <span class="eyebrow">03 · Smart settlements</span>
+        <h2>Settle in fewer payments</h2>
+        <p>Partial payments, reversal history, and copyable reminders — no real-money transfers needed.</p>
+        <ul class="showcase-list">
+          <li><span>Priya → Maya</span><b class="accent-lime">₹900</b></li>
+          <li><span>Rohan → Maya</span><b class="accent-lime">₹1,200</b></li>
+        </ul>
+      </section>
+
+      <section class="scene center" data-in="0.86" data-out="1">
+        <span class="eyebrow lime">All settled</span>
+        <h2>Start your first group</h2>
+        <p>Everything saves automatically in your browser with JSON backups and CSV exports.</p>
+        <a class="btn btn-lime" href="app.html">Launch Splitty</a>
+      </section>
+
+      <div class="hint" id="hint" aria-hidden="true">Scroll to explore ↓</div>
+    </div>
+  </main>
+
+  <script src="landing.js"></script>
+</body>
+</html>

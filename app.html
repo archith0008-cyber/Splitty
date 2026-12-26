@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Splitty — Shared Expense Splitting</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="living-bg" aria-hidden="true">
+    <div class="living-orb living-orb-1"></div>
+    <div class="living-orb living-orb-2"></div>
+    <div class="living-orb living-orb-3"></div>
+  </div>
+  <div class="auth-screen" id="authScreen" hidden></div>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" data-nav="overview" role="button" tabindex="0" aria-label="Go to Overview">
+      <img src="logo.png" alt="Splitty" class="brand-logo-img" style="width:30px;height:30px;border-radius:8px;" />
+      <span class="brand-name" style="font-size:15.5px;">Splitty</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <a class="btn btn-icon btn-ghost" href="index.html" title="Landing page" aria-label="Landing page"><i data-lucide="home"></i></a>
+      <button class="btn btn-icon btn-ghost" data-nav="settings" title="Settings" aria-label="Settings"><i data-lucide="settings"></i></button>
+    </div>
+  </header>
+
+  <div class="app-shell" id="appShell">
+    <!-- Collapsible Floating Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Application sidebar">
+      <div class="brand" data-nav="overview" role="button" tabindex="0" aria-label="Splitty Home">
+        <img src="logo.png" alt="Splitty" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-name">Splitty</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-nav="overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="nav-label">Overview</span>
+        </button>
+        <button class="nav-item" data-nav="groups">
+          <i data-lucide="users"></i>
+          <span class="nav-label">Groups</span>
+          <span class="nav-badge" id="navGroupsCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="expenses">
+          <i data-lucide="receipt"></i>
+          <span class="nav-label">Expenses</span>
+          <span class="nav-badge" id="navExpensesCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="balances">
+          <i data-lucide="scale"></i>
+          <span class="nav-label">Balances</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <i data-lucide="settings"></i>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-card" data-nav="settings" role="button" tabindex="0" aria-label="Open profile settings">
+          <div class="avatar" id="sidebarAvatar"></div>
+          <div class="profile-info">
+            <div class="profile-name" id="sidebarProfileName">You</div>
+            <div class="local-indicator" id="syncStatus">Saved on this device</div>
+          </div>
+        </div>
+        <button class="collapse-btn" id="collapseSidebarBtn" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <i data-lucide="panel-left-close" id="collapseIcon"></i>
+          <span class="collapse-label">Collapse</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent" tabindex="-1"></main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button class="mob-nav-btn active" data-nav="overview"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
+    <button class="mob-nav-btn" data-nav="groups"><i data-lucide="users"></i><span>Groups</span></button>
+    <button class="mob-add-btn" id="mobAddExpenseBtn" aria-label="Add expense"><i data-lucide="plus"></i></button>
+    <button class="mob-nav-btn" data-nav="expenses"><i data-lucide="receipt"></i><span>Expenses</span></button>
+    <button class="mob-nav-btn" data-nav="balances"><i data-lucide="scale"></i><span>Balances</span></button>
+  </nav>
+
+  <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" id="modalContent" tabindex="-1"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="cloud.js" defer></script>
+</body>
+</html>
